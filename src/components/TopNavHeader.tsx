@@ -124,8 +124,8 @@ export function TopNavHeader({ activePage, onNavigate }: TopNavHeaderProps) {
       <header
         className={`fixed top-0 left-0 right-0 z-40 w-full transition-colors duration-200 border-b ${
           scrolled
-            ? 'bg-[#edd28d]/40 backdrop-blur-[3px] border-amber-900/25 shadow-[0_2px_10px_rgba(120,78,10,0.08)]'
-            : 'bg-transparent border-amber-900/20'
+            ? 'bg-[#edd28d]/40 backdrop-blur-[3px] border-amber-900/15 shadow-[0_4px_14px_rgba(120,78,10,0.08)]'
+            : 'bg-transparent border-amber-900/10 shadow-[0_1px_8px_rgba(120,78,10,0.06)]'
         }`}
       >
         <div className="w-full max-w-[960px] mx-auto h-14 px-3 sm:px-5 flex items-center justify-between gap-3">
@@ -187,6 +187,14 @@ export function TopNavHeader({ activePage, onNavigate }: TopNavHeaderProps) {
               <Download size={20} strokeWidth={2.2} />
             </button>
           </div>
+        </div>
+
+        {/* Thin glowing green light sweeping left to right along the header bottom line */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-[2px] overflow-x-clip overflow-y-visible"
+        >
+          <div className="header-green-sweep" />
         </div>
       </header>
 
