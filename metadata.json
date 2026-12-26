@@ -1,0 +1,6 @@
+{
+  "name": "GrabVex - Social Media Video Downloader",
+  "description": "Download videos easily from YouTube, Facebook, Instagram, TikTok, X, Threads, Pinterest, and LinkedIn.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
