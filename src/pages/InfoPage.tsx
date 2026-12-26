@@ -6,6 +6,7 @@ import {
   ExternalLink,
   Check,
 } from 'lucide-react';
+import { SHARE_APP_URL } from '../data/platforms';
 
 export type InfoPageKey = 'guide' | 'faq' | 'contact' | 'privacy' | 'about';
 
@@ -79,12 +80,36 @@ export function InfoPage({ page, onBack }: InfoPageProps) {
   const meta = PAGE_META[page];
 
   const handleCopyUrl = async () => {
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(window.location.origin);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(SHARE_APP_URL);
+        ok = true;
+      }
     } catch {
-      setCopied(false);
+      ok = false;
+    }
+
+    if (!ok) {
+      try {
+        const input = document.createElement('textarea');
+        input.value = SHARE_APP_URL;
+        input.setAttribute('readonly', '');
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        input.style.pointerEvents = 'none';
+        document.body.appendChild(input);
+        input.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(input);
+      } catch {
+        ok = false;
+      }
+    }
+
+    setCopied(ok);
+    if (ok) {
+      window.setTimeout(() => setCopied(false), 2000);
     }
   };
 

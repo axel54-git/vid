@@ -419,7 +419,13 @@ export function PlatformFanCarousel() {
         onPointerCancel={endDrag}
         onWheel={handleWheel}
         onKeyDown={handleKeyDown}
-        className="relative z-0 isolate w-full max-w-[700px] h-[180px] sm:h-[220px] overflow-hidden cursor-grab active:cursor-grabbing touch-pan-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
+        style={{
+          WebkitMaskImage:
+            'linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,0.45) 86%, transparent 100%)',
+          maskImage:
+            'linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,0.45) 86%, transparent 100%)',
+        }}
+        className="relative z-0 isolate w-full max-w-[700px] h-[192px] sm:h-[234px] overflow-hidden cursor-grab active:cursor-grabbing touch-pan-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
       >
         {FAN_CARDS.map((card, index) => (
           <a

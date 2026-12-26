@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
+import { SHARE_APP_URL } from '../data/platforms';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import type { InfoPageKey } from '../pages/InfoPage';
 
@@ -70,27 +71,35 @@ export function TopNavHeader({ activePage, onNavigate }: TopNavHeaderProps) {
   }, []);
 
   const handleShare = async () => {
-    const shareData = {
-      title: 'Video Download',
-      text: 'Download videos easily from YouTube, Facebook, Instagram, TikTok, X, Threads, Pinterest, and LinkedIn.',
-      url: window.location.origin,
-    };
+    let copied = false;
 
     try {
-      if (navigator.share) {
-        await navigator.share(shareData);
-        return;
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(SHARE_APP_URL);
+        copied = true;
       }
-    } catch (err) {
-      if (err instanceof Error && err.name === 'AbortError') return;
+    } catch {
+      copied = false;
     }
 
-    try {
-      await navigator.clipboard.writeText(window.location.origin);
-      setToast('Link copied!');
-    } catch {
-      setToast('Copy the URL from your browser bar to share.');
+    if (!copied) {
+      try {
+        const input = document.createElement('textarea');
+        input.value = SHARE_APP_URL;
+        input.setAttribute('readonly', '');
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        input.style.pointerEvents = 'none';
+        document.body.appendChild(input);
+        input.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(input);
+      } catch {
+        copied = false;
+      }
     }
+
+    setToast(copied ? 'Link copied!' : SHARE_APP_URL);
   };
 
   const handleInstallClick = async () => {

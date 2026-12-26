@@ -79,3 +79,5 @@ export const AD_CONFIG = {
 
 export const BANNER_IMAGE_URL =
   'https://i.ibb.co.com/8gwrV98V/Screenshot-20260821-224724.jpg';
+
+export const SHARE_APP_URL = 'https://tinyurl.com/y2h86sas';
