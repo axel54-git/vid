@@ -26,8 +26,8 @@ export default defineConfig(() => {
           short_name: 'Video Download',
           description:
             'Download videos easily from YouTube, Facebook, Instagram, TikTok, X, Threads, Pinterest, and LinkedIn.',
-          theme_color: '#ffffff',
-          background_color: '#ffffff',
+          theme_color: '#e1bf6d',
+          background_color: '#e1bf6d',
           display: 'standalone',
           start_url: '/',
           scope: '/',
